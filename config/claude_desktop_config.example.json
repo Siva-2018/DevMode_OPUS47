@@ -1,0 +1,17 @@
+{
+  "_comment": "Example Claude Desktop config entry for the dev MCP. Copy the `dev` object into your real claude_desktop_config.json, alongside any other MCP servers you run. Paths below use <PROJECT_ROOT> as a placeholder — replace with the absolute path where you cloned this repo.",
+  "_config_path_hints": {
+    "macos": "~/Library/Application Support/Claude/claude_desktop_config.json",
+    "windows": "%APPDATA%\\Claude\\claude_desktop_config.json",
+    "linux_unsupported": "~/.config/Claude/claude_desktop_config.json"
+  },
+  "mcpServers": {
+    "dev": {
+      "command": "<PROJECT_ROOT>/.venv/bin/python",
+      "args": ["-m", "src.server"],
+      "cwd": "<PROJECT_ROOT>/mcp_dev",
+      "_comment": "On Windows replace the command with <PROJECT_ROOT>\\.venv\\Scripts\\python.exe"
+    }
+  },
+  "_tip": "The easiest way to generate a correct entry for your machine is to run `python scripts/install_claude_config.py` after installing — it will merge the dev entry into your existing config idempotently and back up the old one."
+}
